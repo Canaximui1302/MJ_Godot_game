@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Enemy : CharacterBody2D
+public partial class EnemyWhite : CharacterBody2D
 {
 	public const float Speed = 200.0f;
 
