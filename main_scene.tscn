@@ -1,11 +1,33 @@
-[gd_scene load_steps=3 format=3 uid="uid://b88ascf1fruq8"]
+[gd_scene load_steps=6 format=3 uid="uid://b88ascf1fruq8"]
 
-[ext_resource type="Script" uid="uid://bm4ji120gxpan" path="res://Sprite2d.cs" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://w18gkguhebyo" path="res://icon.svg" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://bjhxppgysuwwx" path="res://Mj.cs" id="1_gyfs4"]
+[ext_resource type="Script" uid="uid://buf6edp1f0dbu" path="res://Enemy.cs" id="3_d5x1h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
+radius = 65.0
+height = 168.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gyfs4"]
+radius = 69.0
+height = 138.0
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(553, 303)
+[node name="MJ" type="CharacterBody2D" parent="."]
+script = ExtResource("1_gyfs4")
+
+[node name="Sprite2D" type="Sprite2D" parent="MJ"]
 texture = ExtResource("1_2c62f")
-script = ExtResource("1_0f027")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MJ"]
+shape = SubResource("CapsuleShape2D_2c62f")
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+script = ExtResource("3_d5x1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+shape = SubResource("CapsuleShape2D_gyfs4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+texture = ExtResource("1_2c62f")
