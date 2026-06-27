@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://w18gkguhebyo" path="res://icon.svg" id="1_2c62f"]
 [ext_resource type="Script" uid="uid://bjhxppgysuwwx" path="res://Mj.cs" id="1_gyfs4"]
-[ext_resource type="Script" path="res://EnemyWhite.cs" id="3_gyfs4"]
+[ext_resource type="Script" uid="uid://cydotk3ohb8cn" path="res://EnemyWhite.cs" id="3_gyfs4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
 radius = 65.0

@@ -34,7 +34,7 @@ public partial class Mj : CharacterBody2D
 			var collision = GetSlideCollision(i);
 			Node colliderNode = collision.GetCollider() as Node;
 			// if (collision != null)
-			// 	GetTree().Quit();
+			// GetTree().Quit();
         	GD.Print("Collided with: " + colliderNode.Name);
 		}
     }
