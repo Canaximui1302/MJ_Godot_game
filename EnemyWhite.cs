@@ -3,7 +3,7 @@ using System;
 
 public partial class EnemyWhite : CharacterBody2D
 {
-	public const float Speed = 200.0f;
+	public const float Speed = 0.0f;
 
     public override void _Ready()
     {

@@ -10,6 +10,14 @@ public partial class Mj : CharacterBody2D
         this.Position = GetViewportRect().Size / 2;
     }
 
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+        if (Input.IsKeyPressed(Key.Space))
+            
+    }
+
+
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity; 
