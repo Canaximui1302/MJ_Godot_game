@@ -5,16 +5,29 @@ public partial class Mj : CharacterBody2D
 {
 	public const float Speed = 300.0f;
 
+    private Texture2D Black;
+    private Texture2D White;
+    private bool color = true;
+
     public override void _Ready()
     {
         this.Position = GetViewportRect().Size / 2;
+        Black = GD.Load<Texture2D>("res://test_mj8bit_src_noir.png");
+        White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
+        GetNode<Sprite2D>("Sprite2D").Texture = White;
     }
 
-    public override void _Process(double delta)
+    public override void _Input(InputEvent @event)
     {
-        base._Process(delta);
-        if (Input.IsKeyPressed(Key.Space))
-            
+        if (@event.IsActionPressed("change"))
+        {
+            if (color)
+                GetNode<Sprite2D>("Sprite2D").Texture = Black;
+            else 
+                GetNode<Sprite2D>("Sprite2D").Texture = White;
+            color = !color;
+        }
+
     }
 
 

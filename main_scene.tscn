@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://cydotk3ohb8cn" path="res://EnemyWhite.cs" id="3_gyfs4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
-radius = 65.0
-height = 168.0
+radius = 33.0
+height = 156.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gyfs4"]
 radius = 69.0
@@ -18,12 +18,13 @@ height = 138.0
 script = ExtResource("1_gyfs4")
 
 [node name="Sprite2D" type="Sprite2D" parent="MJ"]
-texture = ExtResource("1_2c62f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MJ"]
+position = Vector2(-9, 3)
 shape = SubResource("CapsuleShape2D_2c62f")
 
 [node name="Enemy_white" type="CharacterBody2D" parent="."]
+visible = false
 script = ExtResource("3_gyfs4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_white"]
