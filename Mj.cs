@@ -26,6 +26,7 @@ public partial class Mj : CharacterBody2D
             else 
                 GetNode<Sprite2D>("Sprite2D").Texture = White;
             color = !color;
+            GD.Print("color changed");
         }
 
     }
