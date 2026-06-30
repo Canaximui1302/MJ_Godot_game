@@ -1,0 +1,44 @@
+	using Godot;
+using System;
+
+public partial class Enemy : CharacterBody2D
+{
+	public const float Speed = 200.0f;
+
+	private Texture2D Black;
+    private Texture2D White;
+
+    public override void _Ready()
+    {
+        Vector2 viewportSize = GetViewportRect().Size / 2;
+
+        Position = new Vector2(0, viewportSize.Y);
+		Black = GD.Load<Texture2D>("res://src_black.png");
+        White = GD.Load<Texture2D>("res://src_white.png");
+		Random rnd = new Random();
+		int color = rnd.Next(2);
+		GetNode<Sprite2D>("Sprite2D").Texture = color % 2 == 0 ? Black : White;
+
+    }
+
+
+	public override void _PhysicsProcess(double delta)
+	{
+		Vector2 movement = new Vector2(Speed, 0);
+
+		Velocity = movement;
+		MoveAndSlide();
+
+		for (int i = 0; i < GetSlideCollisionCount(); i++)
+		{
+			KinematicCollision2D collision = GetSlideCollision(i);
+			Mj Player = collision.GetCollider() as Mj;
+
+			
+			if (Player.color)
+				QueueFree();
+			else 	
+				GetTree().Quit();
+		}
+	}
+}
