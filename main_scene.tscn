@@ -1,37 +1,39 @@
-[gd_scene load_steps=7 format=3 uid="uid://b88ascf1fruq8"]
+[gd_scene format=3 uid="uid://b88ascf1fruq8"]
 
-[ext_resource type="Texture2D" uid="uid://w18gkguhebyo" path="res://icon.svg" id="1_2c62f"]
 [ext_resource type="Script" uid="uid://bjhxppgysuwwx" path="res://Mj.cs" id="1_gyfs4"]
 [ext_resource type="Texture2D" uid="uid://botvp7q8eumwb" path="res://test_mj8bit_src_blanc.png" id="2_d5x1h"]
 [ext_resource type="Script" uid="uid://cydotk3ohb8cn" path="res://EnemyWhite.cs" id="3_gyfs4"]
+[ext_resource type="Texture2D" uid="uid://dwrvsnevo2jxq" path="res://src_white.png" id="4_d5x1h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
 radius = 22.0
 height = 156.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gyfs4"]
-radius = 69.0
-height = 138.0
+radius = 57.0
+height = 114.0
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1030978379]
 
-[node name="MJ" type="CharacterBody2D" parent="."]
+[node name="MJ" type="CharacterBody2D" parent="." unique_id=594834105]
 script = ExtResource("1_gyfs4")
 
-[node name="Sprite2D" type="Sprite2D" parent="MJ"]
+[node name="Sprite2D" type="Sprite2D" parent="MJ" unique_id=1253436234]
 position = Vector2(1.0000038, 1.0000038)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_d5x1h")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MJ"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MJ" unique_id=1050306285]
 position = Vector2(-6, 3)
 shape = SubResource("CapsuleShape2D_2c62f")
 
-[node name="Enemy_white" type="CharacterBody2D" parent="."]
+[node name="Enemy_white" type="CharacterBody2D" parent="." unique_id=44824127]
 script = ExtResource("3_gyfs4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_white"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_white" unique_id=1882289087]
+position = Vector2(-4, 29)
 shape = SubResource("CapsuleShape2D_gyfs4")
 
-[node name="Sprite2D" type="Sprite2D" parent="Enemy_white"]
-texture = ExtResource("1_2c62f")
+[node name="Sprite2D" type="Sprite2D" parent="Enemy_white" unique_id=88560628]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_d5x1h")

@@ -3,7 +3,7 @@ using System;
 
 public partial class EnemyWhite : CharacterBody2D
 {
-	public const float Speed = 0.0f;
+	public const float Speed = 200.0f;
 
     public override void _Ready()
     {
@@ -20,5 +20,17 @@ public partial class EnemyWhite : CharacterBody2D
 
 		Velocity = movement;
 		MoveAndSlide();
+
+		for (int i = 0; i < GetSlideCollisionCount(); i++)
+		{
+			KinematicCollision2D collision = GetSlideCollision(i);
+			Mj Player = collision.GetCollider() as Mj;
+
+			
+			if (Player.color)
+				QueueFree();
+			else 	
+				GetTree().Quit();
+		}
 	}
 }

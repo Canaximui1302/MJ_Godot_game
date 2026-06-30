@@ -7,7 +7,7 @@ public partial class Mj : CharacterBody2D
 
     private Texture2D Black;
     private Texture2D White;
-    private bool color = true;
+    public bool color = true;
 
     public override void _Ready()
     {
@@ -51,14 +51,14 @@ public partial class Mj : CharacterBody2D
         // Move with collision
         MoveAndSlide();
 
-		for (int i = 0; i < GetSlideCollisionCount(); i++)
-		{
-			var collision = GetSlideCollision(i);
-			Node colliderNode = collision.GetCollider() as Node;
-			// if (collision != null)
-			// GetTree().Quit();
-        	GD.Print("Collided with: " + colliderNode.Name);
-		}
+		// for (int i = 0; i < GetSlideCollisionCount(); i++)
+		// {
+		// 	var collision = GetSlideCollision(i);
+		// 	Node colliderNode = collision.GetCollider() as Node;
+		// 	// if (collision != null)
+		// 	// GetTree().Quit();
+        // 	// GD.Print("Collided with: " + colliderNode.Name);
+		// }
     }
 	
 }
