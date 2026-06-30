@@ -5,11 +5,19 @@ public partial class EnemyWhite : CharacterBody2D
 {
 	public const float Speed = 200.0f;
 
+	private Texture2D Black;
+    private Texture2D White;
+
     public override void _Ready()
     {
         Vector2 viewportSize = GetViewportRect().Size / 2;
 
         Position = new Vector2(0, viewportSize.Y);
+		Black = GD.Load<Texture2D>("res://src_black.png");
+        White = GD.Load<Texture2D>("res://src_white.png");
+		Random rnd = new Random();
+		int color = rnd.Next(2);
+		GetNode<Sprite2D>("Sprite2D").Texture = color % 2 == 0 ? Black : White;
 
     }
 
