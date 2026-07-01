@@ -24,3 +24,6 @@ texture = ExtResource("2_d5x1h")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MJ" unique_id=1050306285]
 position = Vector2(-6, 3)
 shape = SubResource("CapsuleShape2D_2c62f")
+
+[node name="Timer" type="Timer" parent="." unique_id=845327043]
+autostart = true

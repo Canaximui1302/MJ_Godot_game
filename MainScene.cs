@@ -14,6 +14,11 @@ public partial class MainScene : Node
     {
         rng.Randomize();
 
+        GetNode<Timer>("Timer").Timeout += OnTimeOut;
+    }
+
+    private void OnTimeOut()
+    {
         SpawnEnemy();
     }
 
@@ -21,10 +26,7 @@ public partial class MainScene : Node
     {
         Enemy enemy = EnemyScene.Instantiate<Enemy>();
 
-        enemy.Position = new Vector2(
-            0,
-            rng.RandfRange(50, 550)
-        );
+        enemy.Position = new Vector2(0, rng.RandfRange(50, 550));
 
         AddChild(enemy);
     }
