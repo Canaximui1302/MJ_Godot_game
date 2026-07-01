@@ -24,9 +24,16 @@ public partial class MainScene : Node
 
     private void SpawnEnemy()
     {
+        
         Enemy enemy = EnemyScene.Instantiate<Enemy>();
 
-        enemy.Position = new Vector2(0, rng.RandfRange(50, 550));
+        float x = rng.RandiRange(0, 1);
+        Vector2 size = GetViewport().GetVisibleRect().Size;
+
+        if (x == 1)
+            enemy.Speed = -enemy.Speed;
+        x = size.X * x;
+        enemy.Position = new Vector2(x, rng.RandfRange(50, 550));
 
         AddChild(enemy);
     }

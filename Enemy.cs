@@ -3,7 +3,7 @@ using System;
 
 public partial class Enemy : CharacterBody2D
 {
-	public const float Speed = 0.0f;
+	public float Speed = 200.0f;
 
 	private Texture2D Black;
     private Texture2D White;
@@ -12,7 +12,7 @@ public partial class Enemy : CharacterBody2D
     {
         Vector2 viewportSize = GetViewportRect().Size / 2;
 
-        Position = new Vector2(0, viewportSize.Y);
+        // Position = new Vector2(0, viewportSize.Y);
 		Black = GD.Load<Texture2D>("res://src_black.png");
         White = GD.Load<Texture2D>("res://src_white.png");
 		Random rnd = new Random();
