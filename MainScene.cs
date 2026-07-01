@@ -13,6 +13,8 @@ public partial class MainScene : Node
     public override void _Ready()
     {
         rng.Randomize();
+
+        SpawnEnemy();
     }
 
     private void SpawnEnemy()
@@ -24,6 +26,6 @@ public partial class MainScene : Node
             rng.RandfRange(50, 550)
         );
 
-        GetNode<Node2D>("EnemyContainer").AddChild(enemy);
+        AddChild(enemy);
     }
 }
