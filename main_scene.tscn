@@ -21,7 +21,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_8mm7a"]
-resource_name = "idel"
+resource_name = "idel1"
 length = 1.2
 loop_mode = 1
 tracks/0/type = "value"
@@ -40,7 +40,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hq1ik"]
 _data = {
 &"RESET": SubResource("Animation_d5x1h"),
-&"idel": SubResource("Animation_8mm7a")
+&"idel1": SubResource("Animation_8mm7a")
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]

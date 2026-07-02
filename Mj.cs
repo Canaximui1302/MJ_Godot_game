@@ -20,7 +20,7 @@ public partial class Mj : CharacterBody2D
 
         _anim = GetNode<AnimationPlayer>("AnimationPlayer");
 
-        _anim.Play("idel");
+        _anim.Play("idel1");
     }
 
     public override void _Input(InputEvent @event)
