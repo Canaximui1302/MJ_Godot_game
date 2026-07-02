@@ -33,7 +33,7 @@ public partial class MainScene : Node
         if (x == 1)
             enemy.Speed = -enemy.Speed;
         x = size.X * x;
-        enemy.Position = new Vector2(x, rng.RandfRange(50, 550));
+        enemy.Position = new Vector2(x, size.Y / 2);
 
         AddChild(enemy);
     }

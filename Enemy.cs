@@ -8,6 +8,8 @@ public partial class Enemy : CharacterBody2D
 	private Texture2D Black;
     private Texture2D White;
 
+	private int color;
+
     public override void _Ready()
     {
         Vector2 viewportSize = GetViewportRect().Size / 2;
@@ -16,7 +18,7 @@ public partial class Enemy : CharacterBody2D
 		Black = GD.Load<Texture2D>("res://src_black.png");
         White = GD.Load<Texture2D>("res://src_white.png");
 		Random rnd = new Random();
-		int color = rnd.Next(2);
+		color = rnd.Next(2);
 		GetNode<Sprite2D>("Sprite2D").Texture = color % 2 == 0 ? Black : White;
 
     }
@@ -36,8 +38,10 @@ public partial class Enemy : CharacterBody2D
 
 			if (Player == null)
 				continue; 
-				
-			if (Player.color)
+
+			if (Player.color && color == 1)
+				QueueFree();
+			else if (!Player.color && color == 0)
 				QueueFree();
 			else 	
 				GetTree().Quit();

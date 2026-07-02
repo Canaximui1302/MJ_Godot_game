@@ -14,7 +14,6 @@ script = ExtResource("1_d5x1h")
 EnemyScene = ExtResource("2_8mm7a")
 
 [node name="MJ" type="CharacterBody2D" parent="." unique_id=594834105]
-visible = false
 script = ExtResource("1_gyfs4")
 
 [node name="Sprite2D" type="Sprite2D" parent="MJ" unique_id=1253436234]
