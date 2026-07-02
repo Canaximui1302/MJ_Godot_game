@@ -9,7 +9,7 @@ public partial class Mj : CharacterBody2D
     private Texture2D White;
     public bool color = true;
 
-    private AnimationPlayer _anim;
+    private AnimatedSprite2D _anim;
 
     public override void _Ready()
     {
@@ -18,7 +18,7 @@ public partial class Mj : CharacterBody2D
         White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
         // GetNode<Sprite2D>("Sprite2D").Texture = White;
 
-        _anim = GetNode<AnimationPlayer>("AnimationPlayer");
+        _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 
         _anim.Play("idel1");
     }
@@ -28,9 +28,9 @@ public partial class Mj : CharacterBody2D
         if (@event.IsActionPressed("change"))
         {
             if (color)
-                GetNode<Sprite2D>("Sprite2D").Texture = Black;
+                _anim.Play("idel2");
             else 
-                GetNode<Sprite2D>("Sprite2D").Texture = White;
+                _anim.Play("idel1");
             color = !color;
             GD.Print("color changed");
         }
@@ -53,7 +53,7 @@ public partial class Mj : CharacterBody2D
 
         // Apply the velocity to the CharacterBody2D
         Velocity = velocity;
-
+        _anim.Play("walk1");
         // Move with collision
         MoveAndSlide();
 
