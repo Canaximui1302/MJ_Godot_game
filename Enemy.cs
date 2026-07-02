@@ -34,7 +34,9 @@ public partial class Enemy : CharacterBody2D
 			KinematicCollision2D collision = GetSlideCollision(i);
 			Mj Player = collision.GetCollider() as Mj;
 
-			
+			if (Player == null)
+				continue; 
+				
 			if (Player.color)
 				QueueFree();
 			else 	
