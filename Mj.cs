@@ -9,12 +9,18 @@ public partial class Mj : CharacterBody2D
     private Texture2D White;
     public bool color = true;
 
+    private AnimationPlayer _anim;
+
     public override void _Ready()
     {
         this.Position = GetViewportRect().Size / 2;
         Black = GD.Load<Texture2D>("res://test_mj8bit_src_noir.png");
         White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
-        GetNode<Sprite2D>("Sprite2D").Texture = White;
+        // GetNode<Sprite2D>("Sprite2D").Texture = White;
+
+        _anim = GetNode<AnimationPlayer>("AnimationPlayer");
+
+        _anim.Play("idel");
     }
 
     public override void _Input(InputEvent @event)
