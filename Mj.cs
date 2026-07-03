@@ -11,6 +11,24 @@ public partial class Mj : CharacterBody2D
 
     private AnimatedSprite2D _anim;
 
+    private void PlayIdel()
+    {
+        _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        if (color)
+            _anim.Play("idel1");
+        else 
+            _anim.Play("idel2");
+    }
+
+    private void PlayWalk()
+    {
+        _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        if (color)
+            _anim.Play("walk1");
+        else 
+            _anim.Play("walk2");
+    }
+
     public override void _Ready()
     {
         this.Position = GetViewportRect().Size / 2;
@@ -18,20 +36,16 @@ public partial class Mj : CharacterBody2D
         White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
         // GetNode<Sprite2D>("Sprite2D").Texture = White;
 
-        _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-
-        _anim.Play("idel1");
+        PlayIdel();
     }
 
     public override void _Input(InputEvent @event)
     {
         if (@event.IsActionPressed("change"))
         {
-            if (color)
-                _anim.Play("idel2");
-            else 
-                _anim.Play("idel1");
             color = !color;
+            PlayIdel();
+            
             GD.Print("color changed");
         }
 
@@ -54,10 +68,7 @@ public partial class Mj : CharacterBody2D
         // Apply the velocity to the CharacterBody2D
         Velocity = velocity;
 
-        if (Velocity.X != 0)
-            _anim.Play("walk1");
-        else 
-            _anim.Play("idel1");
+        PlayWalk();
         // Move with collision
         MoveAndSlide();
 
