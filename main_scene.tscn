@@ -138,11 +138,6 @@ animations = [{
 "name": &"idel2",
 "speed": 3.0
 }, {
-"frames": [],
-"loop": 1,
-"name": &"walk1left",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wr18j")
@@ -222,7 +217,7 @@ shape = SubResource("CapsuleShape2D_2c62f")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MJ" unique_id=9550189]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_ikn52")
-animation = &"walk1left"
+animation = &"walk1right"
 
 [node name="Timer" type="Timer" parent="." unique_id=845327043]
 wait_time = 0.5

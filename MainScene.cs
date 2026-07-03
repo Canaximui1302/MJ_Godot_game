@@ -19,7 +19,7 @@ public partial class MainScene : Node
 
     private void OnTimeOut()
     {
-        // SpawnEnemy();
+        SpawnEnemy();
     }
 
     private void SpawnEnemy()
