@@ -53,7 +53,11 @@ public partial class Mj : CharacterBody2D
 
         // Apply the velocity to the CharacterBody2D
         Velocity = velocity;
-        _anim.Play("walk1");
+
+        if (Velocity.X != 0)
+            _anim.Play("walk1");
+        else 
+            _anim.Play("idel1");
         // Move with collision
         MoveAndSlide();
 
