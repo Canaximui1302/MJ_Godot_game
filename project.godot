@@ -19,6 +19,10 @@ run/main_scene="uid://b88ascf1fruq8"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/mode=3
+
 [dotnet]
 
 project/assembly_name="Micheal_Jackson"

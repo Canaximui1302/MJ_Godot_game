@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://becchdo1k8l6k" path="res://mj8bit_idle_sheet.png" id="4_d5x1h"]
 [ext_resource type="Texture2D" uid="uid://bfei5cbb36mhx" path="res://mj8bit_idle_sheet_noir.png" id="5_8mm7a"]
 [ext_resource type="Texture2D" uid="uid://dqqcs2yyncwwj" path="res://mj8bit_walk_sheet.png" id="6_hq1ik"]
+[ext_resource type="Texture2D" uid="uid://dqlfmo4ae223r" path="res://mj8bit_walk_sheet_noir.png" id="7_nfk4m"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
 radius = 22.0
@@ -71,6 +72,42 @@ region = Rect2(2240, 0, 320, 320)
 atlas = ExtResource("6_hq1ik")
 region = Rect2(2560, 0, 320, 320)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jybn"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84odl"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak604"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vimvf"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghshe"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv2he"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5smuj"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(1920, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5ved"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(2240, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv3aw"]
+atlas = ExtResource("7_nfk4m")
+region = Rect2(2560, 0, 320, 320)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ikn52"]
 animations = [{
 "frames": [{
@@ -101,6 +138,11 @@ animations = [{
 "name": &"idel2",
 "speed": 3.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"walk1left",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wr18j")
@@ -130,7 +172,39 @@ animations = [{
 "texture": SubResource("AtlasTexture_7th4q")
 }],
 "loop": 1,
-"name": &"walk1",
+"name": &"walk1right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jybn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84odl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak604")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vimvf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghshe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv2he")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5smuj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5ved")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv3aw")
+}],
+"loop": 1,
+"name": &"walk2right",
 "speed": 10.0
 }]
 
@@ -148,8 +222,7 @@ shape = SubResource("CapsuleShape2D_2c62f")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MJ" unique_id=9550189]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_ikn52")
-animation = &"walk1"
-frame_progress = 0.9603773
+animation = &"walk1left"
 
 [node name="Timer" type="Timer" parent="." unique_id=845327043]
 wait_time = 0.5
