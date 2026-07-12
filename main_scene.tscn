@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bfei5cbb36mhx" path="res://mj8bit_idle_sheet_noir.png" id="5_8mm7a"]
 [ext_resource type="Texture2D" uid="uid://dqqcs2yyncwwj" path="res://mj8bit_walk_sheet.png" id="6_hq1ik"]
 [ext_resource type="Texture2D" uid="uid://dqlfmo4ae223r" path="res://mj8bit_walk_sheet_noir.png" id="7_nfk4m"]
+[ext_resource type="Texture2D" uid="uid://cjqciu7nrqb7a" path="res://sunse_cityviewt.png" id="8_66tet"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
 radius = 38.0
@@ -223,3 +224,7 @@ frame_progress = 0.35804674
 [node name="Timer" type="Timer" parent="." unique_id=845327043]
 wait_time = 0.5
 autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083297514]
+position = Vector2(576, 320)
+texture = ExtResource("8_66tet")
