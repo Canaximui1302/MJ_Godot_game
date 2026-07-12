@@ -3,15 +3,79 @@
 [ext_resource type="Script" uid="uid://bn8c47q8ci8g7" path="res://MainScene.cs" id="1_d5x1h"]
 [ext_resource type="Script" uid="uid://bjhxppgysuwwx" path="res://Mj.cs" id="1_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://cdr1pxkbgae1x" path="res://enemy.tscn" id="2_8mm7a"]
+[ext_resource type="Texture2D" uid="uid://c2t8hnd1l6w60" path="res://sunset_colort.png" id="3_66tet"]
 [ext_resource type="Texture2D" uid="uid://becchdo1k8l6k" path="res://mj8bit_idle_sheet.png" id="4_d5x1h"]
 [ext_resource type="Texture2D" uid="uid://bfei5cbb36mhx" path="res://mj8bit_idle_sheet_noir.png" id="5_8mm7a"]
 [ext_resource type="Texture2D" uid="uid://dqqcs2yyncwwj" path="res://mj8bit_walk_sheet.png" id="6_hq1ik"]
 [ext_resource type="Texture2D" uid="uid://dqlfmo4ae223r" path="res://mj8bit_walk_sheet_noir.png" id="7_nfk4m"]
-[ext_resource type="Texture2D" uid="uid://cjqciu7nrqb7a" path="res://sunse_cityviewt.png" id="8_66tet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7u2a"]
+atlas = ExtResource("3_66tet")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijoax"]
+atlas = ExtResource("3_66tet")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8kkg"]
+atlas = ExtResource("3_66tet")
+region = Rect2(2304, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh4yk"]
+atlas = ExtResource("3_66tet")
+region = Rect2(3456, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8s74"]
+atlas = ExtResource("3_66tet")
+region = Rect2(4608, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4fqm"]
+atlas = ExtResource("3_66tet")
+region = Rect2(5760, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfmxp"]
+atlas = ExtResource("3_66tet")
+region = Rect2(6912, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n88h"]
+atlas = ExtResource("3_66tet")
+region = Rect2(8064, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uan37"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7u2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijoax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8kkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh4yk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8s74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4fqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfmxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1n88h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2c62f"]
-radius = 38.0
-height = 156.0
+radius = 16.0
+height = 96.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d5x1h"]
 atlas = ExtResource("4_d5x1h")
@@ -208,14 +272,20 @@ animations = [{
 script = ExtResource("1_d5x1h")
 EnemyScene = ExtResource("2_8mm7a")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1395842446]
+position = Vector2(576, 324)
+sprite_frames = SubResource("SpriteFrames_uan37")
+frame = 4
+frame_progress = 0.4793501
+
 [node name="MJ" type="CharacterBody2D" parent="." unique_id=594834105]
 script = ExtResource("1_gyfs4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MJ" unique_id=1050306285]
-position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_2c62f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MJ" unique_id=9550189]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_ikn52")
 animation = &"walk1right"
 frame = 2
@@ -224,7 +294,3 @@ frame_progress = 0.35804674
 [node name="Timer" type="Timer" parent="." unique_id=845327043]
 wait_time = 0.5
 autostart = true
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083297514]
-position = Vector2(576, 320)
-texture = ExtResource("8_66tet")

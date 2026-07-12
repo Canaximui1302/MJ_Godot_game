@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://8jg1e13cl1ea" path="res://enemy_sheet_white.png" id="3_iifgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4gyqm"]
-radius = 71.0
-height = 162.0
+radius = 38.0
+height = 100.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
 atlas = ExtResource("2_qi2p4")
@@ -53,9 +53,10 @@ animations = [{
 script = ExtResource("1_4gyqm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440344376]
-position = Vector2(-4, 29)
+position = Vector2(-3, 13)
 shape = SubResource("CapsuleShape2D_4gyqm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745314791]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_4gyqm")
 animation = &"white"

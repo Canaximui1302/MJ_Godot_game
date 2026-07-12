@@ -15,6 +15,9 @@ public partial class MainScene : Node
         rng.Randomize();
 
         GetNode<Timer>("Timer").Timeout += OnTimeOut;
+
+        AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        BG.Play("default");
     }
 
     private void OnTimeOut()
@@ -33,7 +36,7 @@ public partial class MainScene : Node
         if (x == 1)
             enemy.Speed = -enemy.Speed;
         x = size.X * x;
-        enemy.Position = new Vector2(x, size.Y / 2);
+        enemy.Position = new Vector2(x, 568);
 
         AddChild(enemy);
     }

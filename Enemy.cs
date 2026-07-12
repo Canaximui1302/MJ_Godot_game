@@ -3,7 +3,7 @@ using System;
 
 public partial class Enemy : CharacterBody2D
 {
-	public float Speed = 400.0f;
+	public float Speed = 250.0f;
 
 	private Texture2D Black;
     private Texture2D White;

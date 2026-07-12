@@ -3,7 +3,7 @@ using System;
 
 public partial class Mj : CharacterBody2D
 {
-	public const float Speed = 300.0f;
+	public const float Speed = 150.0f;
 
     private Texture2D Black;
     private Texture2D White;
@@ -37,7 +37,9 @@ public partial class Mj : CharacterBody2D
 
     public override void _Ready()
     {
-        this.Position = GetViewportRect().Size / 2;
+        Vector2 Pos = GetViewportRect().Size / 2;
+        Pos.Y = 568;
+        this.Position = Pos;
         Black = GD.Load<Texture2D>("res://test_mj8bit_src_noir.png");
         White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
         // GetNode<Sprite2D>("Sprite2D").Texture = White;
