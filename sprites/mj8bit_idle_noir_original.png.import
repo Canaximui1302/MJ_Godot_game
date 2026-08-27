@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqqcs2yyncwwj"
-path="res://.godot/imported/mj8bit_walk_sheet.png-cc56475d120e918f3418ea14a4ea4120.ctex"
+uid="uid://n7i7yluw6ltl"
+path="res://.godot/imported/mj8bit_idle_noir_original.png-3b4cb02c3f4bea420a7b91507bf53f61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mj8bit_walk_sheet.png"
-dest_files=["res://.godot/imported/mj8bit_walk_sheet.png-cc56475d120e918f3418ea14a4ea4120.ctex"]
+source_file="res://sprites/mj8bit_idle_noir_original.png"
+dest_files=["res://.godot/imported/mj8bit_idle_noir_original.png-3b4cb02c3f4bea420a7b91507bf53f61.ctex"]
 
 [params]
 

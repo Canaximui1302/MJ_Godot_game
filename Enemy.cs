@@ -12,7 +12,7 @@ public partial class Enemy : CharacterBody2D
 
 	private void PlayAnim()
 	{
-		AnimatedSprite2D _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+		AnimatedSprite2D _anim = GetNode<AnimatedSprite2D>("EnemySprite2D");
 
 		if (Speed < 0)
 			_anim.FlipH = true;

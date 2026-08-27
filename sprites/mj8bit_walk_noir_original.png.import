@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjqciu7nrqb7a"
-path="res://.godot/imported/sunse_cityviewt.png-57c2e553d59adcf51851f67f6af4ee65.ctex"
+uid="uid://by08r54027h40"
+path="res://.godot/imported/mj8bit_walk_noir_original.png-2e00970880a645200fcc26fdfc8a3270.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sunse_cityviewt.png"
-dest_files=["res://.godot/imported/sunse_cityviewt.png-57c2e553d59adcf51851f67f6af4ee65.ctex"]
+source_file="res://sprites/mj8bit_walk_noir_original.png"
+dest_files=["res://.godot/imported/mj8bit_walk_noir_original.png-2e00970880a645200fcc26fdfc8a3270.ctex"]
 
 [params]
 

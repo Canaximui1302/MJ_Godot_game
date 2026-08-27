@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://botvp7q8eumwb"
-path="res://.godot/imported/test_mj8bit_src_blanc.png-004269b61bbad169e65476c9e929805e.ctex"
+uid="uid://025mbijo5evj"
+path="res://.godot/imported/enemy_sheet_white.png-764380ca822af928beae4108e2d56676.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://test_mj8bit_src_blanc.png"
-dest_files=["res://.godot/imported/test_mj8bit_src_blanc.png-004269b61bbad169e65476c9e929805e.ctex"]
+source_file="res://sprites/enemy_sheet_white.png"
+dest_files=["res://.godot/imported/enemy_sheet_white.png-764380ca822af928beae4108e2d56676.ctex"]
 
 [params]
 

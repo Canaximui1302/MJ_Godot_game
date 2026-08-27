@@ -13,7 +13,7 @@ public partial class Mj : CharacterBody2D
 
     private void PlayAnim()
     {
-        _anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        _anim = GetNode<AnimatedSprite2D>("MJSprite2D");
         if (Velocity.X == 0) 
         {
             if (color)
@@ -40,8 +40,8 @@ public partial class Mj : CharacterBody2D
         Vector2 Pos = GetViewportRect().Size / 2;
         Pos.Y = 568;
         this.Position = Pos;
-        Black = GD.Load<Texture2D>("res://test_mj8bit_src_noir.png");
-        White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
+        // Black = GD.Load<Texture2D>("res://test_mj8bit_src_noir.png");
+        // White = GD.Load<Texture2D>("res://test_mj8bit_src_blanc.png");
         // GetNode<Sprite2D>("Sprite2D").Texture = White;
 
         PlayAnim();
