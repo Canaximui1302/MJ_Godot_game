@@ -1,26 +1,55 @@
 [gd_scene format=3 uid="uid://cdr1pxkbgae1x"]
 
 [ext_resource type="Script" uid="uid://cmac8gclrykig" path="res://Enemy.cs" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bdhyrixiuomqj" path="res://sprites/enemy_sheet_noir.png" id="2_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://025mbijo5evj" path="res://sprites/enemy_sheet_white.png" id="3_iifgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4gyqm"]
-radius = 38.0
-height = 100.0
+radius = 63.0
+height = 126.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
+atlas = ExtResource("2_qi2p4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yqyl"]
+atlas = ExtResource("2_qi2p4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wujgv"]
+atlas = ExtResource("3_iifgy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hb8ge"]
+atlas = ExtResource("3_iifgy")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gyqm"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yqyl")
+}],
 "loop": 1,
 "name": &"black",
 "speed": 8.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wujgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hb8ge")
+}],
 "loop": 1,
 "name": &"white",
 "speed": 8.0
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=585765723]
-visible = false
 script = ExtResource("1_4gyqm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440344376]
@@ -28,6 +57,9 @@ position = Vector2(-3, 13)
 shape = SubResource("CapsuleShape2D_4gyqm")
 
 [node name="EnemySprite2D" type="AnimatedSprite2D" parent="." unique_id=745314791]
-scale = Vector2(0.5, 0.5)
+texture_filter = 1
+position = Vector2(1, -23)
+scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_4gyqm")
-animation = &"black"
+animation = &"white"
+frame_progress = 0.84176385

@@ -16,8 +16,8 @@ public partial class MainScene : Node
 
         GetNode<Timer>("Timer").Timeout += OnTimeOut;
 
-        AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        BG.Play("default");
+        // AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        // BG.Play("default");
     }
 
     private void OnTimeOut()
