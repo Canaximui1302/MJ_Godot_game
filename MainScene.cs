@@ -16,13 +16,13 @@ public partial class MainScene : Node
 
         GetNode<Timer>("Timer").Timeout += OnTimeOut;
 
-        // AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        // BG.Play("default");
+        AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("BG");
+        BG.Play("default");
     }
 
     private void OnTimeOut()
     {
-        SpawnEnemy();
+        // SpawnEnemy();
     }
 
     private void SpawnEnemy()
@@ -36,7 +36,7 @@ public partial class MainScene : Node
         if (x == 1)
             enemy.Speed = -enemy.Speed;
         x = size.X * x;
-        enemy.Position = new Vector2(x, 568);
+        enemy.Position = new Vector2(x, 488);
 
         AddChild(enemy);
     }
