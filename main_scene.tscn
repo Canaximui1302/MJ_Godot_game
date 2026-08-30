@@ -138,7 +138,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idel1",
-"speed": 7.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -152,7 +152,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idel2",
-"speed": 7.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -243,5 +243,5 @@ sprite_frames = SubResource("SpriteFrames_0vo2a")
 animation = &"idel1"
 
 [node name="Timer" type="Timer" parent="." unique_id=845327043]
-wait_time = 0.5
+wait_time = 0.7
 autostart = true

@@ -3,7 +3,7 @@ using System;
 
 public partial class Mj : CharacterBody2D
 {
-	public const float Speed = 250.0f;
+	public const float Speed = 230.0f;
 
     private Texture2D Black;
     private Texture2D White;

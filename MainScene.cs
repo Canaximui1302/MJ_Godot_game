@@ -20,10 +20,21 @@ public partial class MainScene : Node
         BG.Play("default");
     }
 
+    private void StartSpawnTimer()
+    {
+        Timer timer = GetNode<Timer>("Timer");
+
+        timer.WaitTime = rng.RandfRange(0.7f, 1.0f);
+        timer.Start();
+    }
+
     private void OnTimeOut()
     {
-        SpawnEnemy();
+        // SpawnEnemy();
+        StartSpawnTimer();
     }
+
+    
 
     private void SpawnEnemy()
     {
