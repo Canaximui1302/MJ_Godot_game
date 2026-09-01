@@ -3,16 +3,11 @@
 [ext_resource type="Script" uid="uid://bn8c47q8ci8g7" path="res://MainScene.cs" id="1_d5x1h"]
 [ext_resource type="Script" uid="uid://bjhxppgysuwwx" path="res://Mj.cs" id="1_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://cdr1pxkbgae1x" path="res://enemy.tscn" id="2_8mm7a"]
-[ext_resource type="Texture2D" uid="uid://dhp8v3c3fwsj5" path="res://sprites/city_sssimple.png" id="3_66tet"]
-[ext_resource type="Texture2D" uid="uid://blvkxjcuxukqh" path="res://sprites/city_simple.png" id="3_d5x1h"]
+[ext_resource type="Texture2D" uid="uid://xsferf6t13ln" path="res://sprites/city_3layer.png" id="3_66tet"]
 [ext_resource type="Texture2D" uid="uid://detqygmh8li51" path="res://sprites/mj8bit_idle_original.png" id="4_d5x1h"]
 [ext_resource type="Texture2D" uid="uid://n7i7yluw6ltl" path="res://sprites/mj8bit_idle_noir_original.png" id="5_nfk4m"]
 [ext_resource type="Texture2D" uid="uid://biscsfoum05bd" path="res://sprites/mj8bit_walk_original.png" id="6_66tet"]
 [ext_resource type="Texture2D" uid="uid://by08r54027h40" path="res://sprites/mj8bit_walk_noir_original.png" id="7_7ycvg"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8mm7a"]
-atlas = ExtResource("3_d5x1h")
-region = Rect2(0, 0, 144, 82)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p8s74"]
 atlas = ExtResource("3_66tet")
@@ -21,9 +16,6 @@ region = Rect2(0, 0, 144, 82)
 [sub_resource type="SpriteFrames" id="SpriteFrames_wr18j"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8mm7a")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p8s74")
 }],
@@ -233,7 +225,7 @@ EnemyScene = ExtResource("2_8mm7a")
 
 [node name="BG" type="AnimatedSprite2D" parent="." unique_id=80368260]
 texture_filter = 1
-position = Vector2(576, 320)
+position = Vector2(577, 320)
 scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_wr18j")
 
