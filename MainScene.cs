@@ -3,8 +3,6 @@ using System;
 
 public partial class MainScene : Node
 {
-    // Don't forget to rebuild the project so the editor knows about the new export variable.
-
     [Export]
     public PackedScene EnemyScene { get; set; }
 
