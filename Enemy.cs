@@ -32,9 +32,12 @@ public partial class Enemy : CharacterBody2D
 		CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
 		coll.Disabled = true;
 
-		Vector2 falling = new Vector2(0, Falling_speed);
+		Vector2 falling = new Vector2(0, -6 * Falling_speed);
 		Velocity = falling;
+		MoveAndSlide();
 
+		falling = new Vector2(0, Falling_speed);
+		Velocity = falling;
 	}
 
     public override void _Ready()
@@ -66,7 +69,7 @@ public partial class Enemy : CharacterBody2D
 			if (Player == null)
 				continue; 
 
-			if (Player.color && color == 1)
+			if (Player.color && color == 1) 
 				//QueueFree();
 				Death();
 			else if (!Player.color && color == 0)
