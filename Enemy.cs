@@ -4,6 +4,7 @@ using System;
 public partial class Enemy : CharacterBody2D
 {
 	public float Speed = 250.0f;
+	public float Falling_speed = 400.0f;
 
 	private Texture2D Black;
     private Texture2D White;
@@ -19,8 +20,21 @@ public partial class Enemy : CharacterBody2D
 		
 		if (color == 1)
 			_anim.Play("white");
-		else 
+		else if (color == 0)
 			_anim.Play("black");
+		else 
+			_anim.Play("death");
+	}
+
+	private void Death()
+	{
+		color = 2;
+		CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
+		coll.Disabled = true;
+
+		Vector2 falling = new Vector2(0, Falling_speed);
+		Velocity = falling;
+
 	}
 
     public override void _Ready()
@@ -32,7 +46,8 @@ public partial class Enemy : CharacterBody2D
         // White = GD.Load<Texture2D>("res://src_white.png");
 		Random rnd = new Random();
 		color = rnd.Next(2);
-		
+		Vector2 movement = new Vector2(Speed, 0);
+		Velocity = movement;
 		// GetNode<Sprite2D>("Sprite2D").Texture = color % 2 == 0 ? Black : White;
 
     }
@@ -40,10 +55,6 @@ public partial class Enemy : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 movement = new Vector2(Speed, 0);
-
-		Velocity = movement;
-
 		PlayAnim();
 		MoveAndSlide();
 
@@ -56,9 +67,11 @@ public partial class Enemy : CharacterBody2D
 				continue; 
 
 			if (Player.color && color == 1)
-				QueueFree();
+				//QueueFree();
+				Death();
 			else if (!Player.color && color == 0)
-				QueueFree();
+				//QueueFree();
+				Death();
 			else 	
 				GetTree().Quit();
 		}
