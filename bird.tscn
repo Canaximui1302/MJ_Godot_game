@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://clo4saj5jjix6"]
+
+[ext_resource type="Script" uid="uid://csglp1wn60gk" path="res://Bird.cs" id="1_crnqq"]
+[ext_resource type="Texture2D" uid="uid://beswqwr1apprq" path="res://sprites/bird_outline.png" id="1_g5k2s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crnqq"]
+atlas = ExtResource("1_g5k2s")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j88tq"]
+atlas = ExtResource("1_g5k2s")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_owhn0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crnqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j88tq")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cchwj"]
+radius = 40.0
+height = 80.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=1862454936]
+collision_layer = 2
+script = ExtResource("1_crnqq")
+
+[node name="BirdSprite2D" type="AnimatedSprite2D" parent="." unique_id=1634458472]
+texture_filter = 1
+rotation = 1.5707964
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_owhn0")
+animation = &"fly"
+frame = 1
+frame_progress = 0.7393824
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083644587]
+shape = SubResource("CapsuleShape2D_cchwj")

@@ -4,9 +4,6 @@ using System;
 public partial class Mj : CharacterBody2D
 {
 	public const float Speed = 230.0f;
-
-    private Texture2D Black;
-    private Texture2D White;
     public bool color = true;
 
     private AnimatedSprite2D _anim;
@@ -78,15 +75,6 @@ public partial class Mj : CharacterBody2D
         PlayAnim();
         // Move with collision
         MoveAndSlide();
-
-		// for (int i = 0; i < GetSlideCollisionCount(); i++)
-		// {
-		// 	var collision = GetSlideCollision(i);
-		// 	Node colliderNode = collision.GetCollider() as Node;
-		// 	// if (collision != null)
-		// 	// GetTree().Quit();
-        // 	// GD.Print("Collided with: " + colliderNode.Name);
-		// }
     }
 	
 }

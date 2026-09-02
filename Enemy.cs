@@ -5,10 +5,6 @@ public partial class Enemy : CharacterBody2D
 {
 	public float Speed = 250.0f;
 	public float Falling_speed = 400.0f;
-
-	private Texture2D Black;
-    private Texture2D White;
-
 	private int color;
 
 	private void PlayAnim()
