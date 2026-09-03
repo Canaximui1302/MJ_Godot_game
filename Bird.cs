@@ -4,6 +4,7 @@ using System;
 public partial class Bird : CharacterBody2D
 {
 	public const float Speed = 300.0f;
+	private bool dead = false;
 
     public override void _Ready()
     {
@@ -11,8 +12,11 @@ public partial class Bird : CharacterBody2D
 		Velocity = movement;
     }
 
-	public override void _PhysicsProcess(double delta)
+	public override async void _PhysicsProcess(double delta)
 	{
+
+		if(dead) 
+			return;
 
 		AnimatedSprite2D _anim = GetNode<AnimatedSprite2D>("BirdSprite2D");
 		_anim.Play("fly");
@@ -27,6 +31,17 @@ public partial class Bird : CharacterBody2D
 				continue;
 			
 			
+		}
+
+		if (this.Position.Y > 568)
+		{
+			dead = true;
+			Velocity = new Vector2(0, 0);
+			_anim.Play("explosion");
+			await ToSignal(_anim, AnimatedSprite2D.SignalName.AnimationFinished);
+			CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
+			coll.Disabled = true;
+			QueueFree();
 		}
 	}
 }
