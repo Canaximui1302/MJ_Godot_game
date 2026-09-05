@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Xml.Serialization;
 
 public partial class MainScene : Node
 {
@@ -15,7 +16,8 @@ public partial class MainScene : Node
     {
         rng.Randomize();
 
-        GetNode<Timer>("Timer").Timeout += OnTimeOut;
+        GetNode<Timer>("EnemyTimer").Timeout += OnEnemyTimeOut;
+        GetNode<Timer>("BirdTimer").Timeout += OnBirdTimeOut;
 
         AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("BG");
         BG.Play("default");
@@ -23,7 +25,7 @@ public partial class MainScene : Node
 
     private void StartSpawnTimer1()
     {
-        Timer timer = GetNode<Timer>("Timer");
+        Timer timer = GetNode<Timer>("EnemyTimer");
 
         timer.WaitTime = rng.RandfRange(0.7f, 1.0f);
         timer.Start();
@@ -31,17 +33,20 @@ public partial class MainScene : Node
 
     private void StartSpawnTimer2()
     {
-        Timer timer = GetNode<Timer>("Timer");
+        Timer timer = GetNode<Timer>("BirdTimer");
 
         timer.WaitTime = rng.RandfRange(1.0f, 2.0f);
         timer.Start();
     }
 
-    private void OnTimeOut()
+    private void OnEnemyTimeOut()
     {
         SpawnEnemy1();
         StartSpawnTimer1();
+    }
 
+    private void OnBirdTimeOut()
+    {
         SpawnEnemy2();
         StartSpawnTimer2();
     }

@@ -245,6 +245,8 @@ scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_hq1ik")
 animation = &"walk1right"
 
-[node name="Timer" type="Timer" parent="." unique_id=845327043]
-wait_time = 0.7
+[node name="EnemyTimer" type="Timer" parent="." unique_id=845327043]
+autostart = true
+
+[node name="BirdTimer" type="Timer" parent="." unique_id=1654825649]
 autostart = true
