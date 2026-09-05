@@ -33,7 +33,7 @@ public partial class Bird : CharacterBody2D
 			
 		}
 
-		if (this.Position.Y > 568)
+		if (this.Position.Y + 40 > 568)
 		{
 			dead = true;
 			Velocity = new Vector2(0, 0);
