@@ -236,8 +236,8 @@ offset_bottom = 40.0
 [node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=411280884]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.8
-anchor_right = 5.275
+anchor_left = 12.2
+anchor_right = 16.675
 anchor_bottom = 2.4000003
 offset_right = 6.1035156e-05
 offset_bottom = -1.5258789e-05
