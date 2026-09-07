@@ -36,11 +36,11 @@ public partial class Bird : CharacterBody2D
 		if (this.Position.Y + 40 > 568)
 		{
 			dead = true;
+			CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
+			coll.Disabled = true;
 			Velocity = new Vector2(0, 0);
 			_anim.Play("explosion");
 			await ToSignal(_anim, AnimatedSprite2D.SignalName.AnimationFinished);
-			CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
-			coll.Disabled = true;
 			QueueFree();
 		}
 	}

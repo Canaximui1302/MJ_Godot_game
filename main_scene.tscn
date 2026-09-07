@@ -225,6 +225,31 @@ script = ExtResource("1_d5x1h")
 EnemyScene = ExtResource("2_8mm7a")
 BirdScene = ExtResource("3_7ycvg")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2091476180]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1845605773]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=411280884]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_right = 5.275
+anchor_bottom = 2.4000003
+offset_right = 6.1035156e-05
+offset_bottom = -1.5258789e-05
+theme_override_colors/font_color = Color(1.0039686, 1.0039686, 1.0039686, 1)
+theme_override_colors/font_shadow_color = Color(0.87914014, 0.20315093, 0.31686914, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="BG" type="AnimatedSprite2D" parent="." unique_id=80368260]
 texture_filter = 1
 position = Vector2(577, 320)
@@ -249,4 +274,7 @@ animation = &"walk1right"
 autostart = true
 
 [node name="BirdTimer" type="Timer" parent="." unique_id=1654825649]
+autostart = true
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1294621592]
 autostart = true

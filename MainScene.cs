@@ -10,6 +10,8 @@ public partial class MainScene : Node
     [Export]
     public PackedScene BirdScene { get; set; }
 
+    private int gameTime = 0;
+
     private RandomNumberGenerator rng = new RandomNumberGenerator();
 
     public override void _Ready()
@@ -18,9 +20,19 @@ public partial class MainScene : Node
 
         GetNode<Timer>("EnemyTimer").Timeout += OnEnemyTimeOut;
         GetNode<Timer>("BirdTimer").Timeout += OnBirdTimeOut;
+        GetNode<Timer>("GameTimer").Timeout += GameTimeOut;
 
         AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("BG");
         BG.Play("default");
+    }
+
+
+    private void GameTimeOut()
+    {
+        gameTime++;
+        int m = (int)(gameTime / 60f);
+        int s = gameTime - m * 60;
+        GetNode<Label>("CanvasLayer/Control/Label").Text = m.ToString("D2") + ":" + s.ToString("D2");
     }
 
     private void StartSpawnTimer1()
@@ -35,7 +47,7 @@ public partial class MainScene : Node
     {
         Timer timer = GetNode<Timer>("BirdTimer");
 
-        timer.WaitTime = rng.RandfRange(1.0f, 2.0f);
+        timer.WaitTime = rng.RandfRange(0.5f, 1.0f);
         timer.Start();
     }
 
