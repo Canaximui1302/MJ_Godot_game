@@ -6,12 +6,10 @@ public partial class MainScene : Node
 {
     [Export]
     public PackedScene EnemyScene { get; set; }
-
     [Export]
     public PackedScene BirdScene { get; set; }
-
-    private int gameTime = 0;
-
+    // private int gameTime = 0;
+    private int score = 0;
     private RandomNumberGenerator rng = new RandomNumberGenerator();
 
     public override void _Ready()
@@ -20,20 +18,27 @@ public partial class MainScene : Node
 
         GetNode<Timer>("EnemyTimer").Timeout += OnEnemyTimeOut;
         GetNode<Timer>("BirdTimer").Timeout += OnBirdTimeOut;
-        GetNode<Timer>("GameTimer").Timeout += GameTimeOut;
+        // GetNode<Timer>("GameTimer").Timeout += GameTimeOut;
 
         AnimatedSprite2D BG = GetNode<AnimatedSprite2D>("BG");
         BG.Play("default");
     }
 
 
-    private void GameTimeOut()
+    // private void GameTimeOut()
+    // {
+    //     gameTime++;
+    //     int m = (int)(gameTime / 60f);
+    //     int s = gameTime - m * 60;
+    //     GetNode<Label>("CanvasLayer/Control/Label").Text = m.ToString("D2") + ":" + s.ToString("D2");
+    // }
+
+    private void OnEnemyDie()
     {
-        gameTime++;
-        int m = (int)(gameTime / 60f);
-        int s = gameTime - m * 60;
-        GetNode<Label>("CanvasLayer/Control/Label").Text = m.ToString("D2") + ":" + s.ToString("D2");
+        score++;
+        GetNode<Label>("CanvasLayer/Control/Label").Text = score.ToString();
     }
+
 
     private void StartSpawnTimer1()
     {
@@ -69,6 +74,7 @@ public partial class MainScene : Node
     {
         
         Enemy enemy = EnemyScene.Instantiate<Enemy>();
+        enemy.Die += OnEnemyDie;
 
         float x = rng.RandiRange(0, 1);
         Vector2 size = GetViewport().GetVisibleRect().Size;

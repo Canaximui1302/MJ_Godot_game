@@ -3,6 +3,8 @@ using System;
 
 public partial class Enemy : CharacterBody2D
 {
+	[Signal]
+	public delegate void DieEventHandler();
 	public float Speed = 250.0f;
 	public float Falling_speed = 400.0f;
 	private int color;
@@ -24,6 +26,8 @@ public partial class Enemy : CharacterBody2D
 
 	private void Death()
 	{
+		EmitSignal(SignalName.Die);
+
 		color = 2;
 		CollisionShape2D coll = GetNode<CollisionShape2D>("CollisionShape2D");
 		coll.Disabled = true;
@@ -40,14 +44,10 @@ public partial class Enemy : CharacterBody2D
     {
         Vector2 viewportSize = GetViewportRect().Size / 2;
 
-        // Position = new Vector2(0, viewportSize.Y);
-		// Black = GD.Load<Texture2D>("res://src_black.png");
-        // White = GD.Load<Texture2D>("res://src_white.png");
 		Random rnd = new Random();
 		color = rnd.Next(2);
 		Vector2 movement = new Vector2(Speed, 0);
 		Velocity = movement;
-		// GetNode<Sprite2D>("Sprite2D").Texture = color % 2 == 0 ? Black : White;
 
     }
 
