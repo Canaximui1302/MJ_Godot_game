@@ -37,6 +37,7 @@ public partial class MainScene : Node
     private void OnEnemyDie()
     {
         score++;
+        HighScoreStore.SaveIfHigher(score);
         GetNode<Label>("CanvasLayer/Control/Label").Text = score.ToString();
     }
 
