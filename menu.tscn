@@ -1,0 +1,163 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/city_3layer.png" id="1_city"]
+[ext_resource type="Texture2D" path="res://sprites/mj8bit_idle_original.png" id="2_mj"]
+[ext_resource type="Script" path="res://MenuScreen.cs" id="3_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj_idle"]
+atlas = ExtResource("2_mj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.043, 0.063, 0.141, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.2, 0.31, 1)
+shadow_color = Color(0.02, 0.02, 0.07, 0.72)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.102, 0.133, 0.251, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.47, 0.76, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.20, 0.25, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0.72, 0.15, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.62, 1)
+
+[node name="MenuScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_script")
+
+[node name="CityBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_city")
+expand_mode = 1
+stretch_mode = 7
+
+[node name="NightTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.035, 0.12, 0.64)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(460, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="MenuStack" type="VBoxContainer" parent="CenterContainer/MenuPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Eyebrow" type="Label" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.76, 0.39, 1)
+theme_override_font_sizes/font_size = 16
+text = "MICHAEL JACKSON"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.91, 0.2, 0.31, 1)
+theme_override_font_sizes/font_size = 42
+text = "NIGHT RUN"
+horizontal_alignment = 1
+
+[node name="Character" type="TextureRect" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = SubResource("AtlasTexture_mj_idle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tagline" type="Label" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.91, 1)
+theme_override_font_sizes/font_size = 15
+text = "DODGE THE CROWD. OWN THE NIGHT."
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.88, 0.62, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.88, 0.62, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+text = "QUIT"
+
+[node name="Footer" type="Label" parent="CenterContainer/MenuPanel/MarginContainer/MenuStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.58, 0.73, 1)
+theme_override_font_sizes/font_size = 12
+text = "ARROW KEYS TO MOVE  -  SPACE TO JUMP"
+horizontal_alignment = 1
