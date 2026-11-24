@@ -10,6 +10,7 @@ public partial class MainScene : Node
     public PackedScene BirdScene { get; set; }
     // private int gameTime = 0;
     private int score = 0;
+    private bool gameOver = false;
     private RandomNumberGenerator rng = new RandomNumberGenerator();
 
     public override void _Ready()
@@ -58,23 +59,48 @@ public partial class MainScene : Node
 
     private void OnEnemyTimeOut()
     {
+        if (gameOver)
+            return;
+
         SpawnEnemy1();
-        StartSpawnTimer1();
+        if (!gameOver)
+            StartSpawnTimer1();
     }
 
     private void OnBirdTimeOut()
     {
+        if (gameOver)
+            return;
+
         SpawnEnemy2();
-        StartSpawnTimer2();
+        if (!gameOver)
+            StartSpawnTimer2();
     }
 
-    
+    private void OnGameOver()
+    {
+        if (gameOver)
+            return;
+
+        gameOver = true;
+        GetNode<Timer>("EnemyTimer").Stop();
+        GetNode<Timer>("BirdTimer").Stop();
+        CallDeferred(nameof(ReturnToMenu));
+    }
+
+    private void ReturnToMenu()
+    {
+        Error error = GetTree().ChangeSceneToFile("res://menu.tscn");
+        if (error != Error.Ok)
+            GD.PushError($"Could not return to the menu: {error}");
+    }
 
     private void SpawnEnemy1()
     {
         
         Enemy enemy = EnemyScene.Instantiate<Enemy>();
         enemy.Die += OnEnemyDie;
+        enemy.GameOver += OnGameOver;
 
         float x = rng.RandiRange(0, 1);
         Vector2 size = GetViewport().GetVisibleRect().Size;
@@ -91,6 +117,7 @@ public partial class MainScene : Node
     {
         
         Bird bird = BirdScene.Instantiate<Bird>();
+        bird.GameOver += OnGameOver;
         
         Vector2 size = GetViewport().GetVisibleRect().Size;
         float x = rng.RandiRange(0, (int)size.X);

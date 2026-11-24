@@ -3,6 +3,8 @@ using System;
 
 public partial class Bird : CharacterBody2D
 {
+	[Signal]
+	public delegate void GameOverEventHandler();
 	public const float Speed = 300.0f;
 	private bool dead = false;
 
@@ -26,7 +28,12 @@ public partial class Bird : CharacterBody2D
 		{
 			KinematicCollision2D collision = GetSlideCollision(i);
 			if (collision.GetCollider() is Mj)
-				GetTree().Quit();
+			{
+				dead = true;
+				GetNode<CollisionShape2D>("CollisionShape2D").Disabled = true;
+				EmitSignal(SignalName.GameOver);
+				return;
+			}
 			else 
 				continue;
 			

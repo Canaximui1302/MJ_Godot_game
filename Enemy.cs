@@ -5,9 +5,12 @@ public partial class Enemy : CharacterBody2D
 {
 	[Signal]
 	public delegate void DieEventHandler();
+	[Signal]
+	public delegate void GameOverEventHandler();
 	public float Speed = 250.0f;
 	public float Falling_speed = 400.0f;
 	private int color;
+	private bool gameOverTriggered = false;
 
 	private void PlayAnim()
 	{
@@ -54,6 +57,9 @@ public partial class Enemy : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (gameOverTriggered)
+			return;
+
 		PlayAnim();
 		MoveAndSlide();
 
@@ -71,8 +77,12 @@ public partial class Enemy : CharacterBody2D
 			else if (!Player.color && color == 0)
 				//QueueFree();
 				Death();
-			else 	
-				GetTree().Quit();
+			else
+			{
+				gameOverTriggered = true;
+				EmitSignal(SignalName.GameOver);
+				return;
+			}
 		}
 	}
 }
