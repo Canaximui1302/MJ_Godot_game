@@ -4,6 +4,8 @@ public partial class MenuScreen : Control
 {
     public override void _Ready()
     {
+        GetNode<Label>("CenterContainer/MenuPanel/MarginContainer/MenuStack/HighScoreLabel").Text =
+            $"HIGH SCORE: {HighScoreStore.Load()}";
         GetNode<Button>("CenterContainer/MenuPanel/MarginContainer/MenuStack/PlayButton").Pressed += OnPlayPressed;
         GetNode<Button>("CenterContainer/MenuPanel/MarginContainer/MenuStack/QuitButton").Pressed += OnQuitPressed;
     }
